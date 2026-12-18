@@ -432,6 +432,7 @@ describe("SyncStore.triggerSync", () => {
     const onComplete = vi.fn();
     const listener = vi.fn();
     sync.onSyncComplete(listener);
+    const completionVersion = sync.completionVersion;
 
     sync.triggerSync(onComplete);
 
@@ -442,6 +443,7 @@ describe("SyncStore.triggerSync", () => {
     expect(api.getSyncStatus).toHaveBeenCalled();
     expect(api.getStats).toHaveBeenCalled();
     expect(listener).toHaveBeenCalledTimes(1);
+    expect(sync.completionVersion).toBe(completionVersion + 1);
     expect(sync.lastSync).toBe("2024-01-01T00:00:00Z");
     expect(sync.lastSyncStats).toEqual(MOCK_STATS);
     expect(sync.stats).toEqual(stats);

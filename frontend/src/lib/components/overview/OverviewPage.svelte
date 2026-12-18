@@ -40,7 +40,7 @@
   $effect(() => {
     if (sessions.machineFilterPending) return;
     void refresh;
-    void sync.lastSync;
+    void sync.completionVersion;
     const controller = new AbortController();
     loading = true;
     failed = false;

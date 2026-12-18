@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import {
   fulfillOverviewSummary,
   mockOverviewAgents,
@@ -8,6 +8,15 @@ import { clickNavTab, expectActiveNavTab } from "./helpers/nav";
 
 const summaryRoute = "**/api/v1/usage/summary?*";
 const overviewUrl = "/overview?from=2026-02-01&to=2026-02-28";
+
+async function mockReadOnlyRefresh(page: Page) {
+  await page.route("**/api/v1/version", (route) =>
+    route.fulfill({ json: { version: "test", commit: "test", read_only: true } }),
+  );
+  await page.route("**/api/v1/sync/status", (route) =>
+    route.fulfill({ json: { last_sync: "2026-02-28T12:00:00Z" } }),
+  );
+}
 
 test("opens Overview from the navigation and scopes consumption with session filters", async ({
   page,
@@ -58,4 +67,20 @@ test("retries a failed Overview request and reports an empty period", async ({ p
   await expect(page.getByRole("alert")).toHaveText("Could not load the overview.");
   await page.getByRole("button", { name: "Retry", exact: true }).click();
   await expect(page.getByText("No recorded usage", { exact: true })).toBeVisible();
+});
+
+test("refreshes mirrored usage even when the sync timestamp does not change", async ({ page }) => {
+  await mockReadOnlyRefresh(page);
+  let agent = "claude";
+  await page.route(summaryRoute, (route) =>
+    route.fulfill({ json: overviewSummary("2026-02-01", "2026-02-28", agent) }),
+  );
+  await page.goto(overviewUrl);
+
+  const cards = page.getByRole("region", { name: "Agents", exact: true });
+  await expect(cards.getByText("Claude", { exact: true })).toBeVisible();
+  agent = "codex";
+  await page.getByRole("button", { name: "Refresh data", exact: true }).click();
+  await expect(cards.getByText("Codex", { exact: true })).toBeVisible();
+  await expect(cards.getByText("Claude", { exact: true })).toHaveCount(0);
 });
