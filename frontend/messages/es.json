@@ -1,4 +1,21 @@
 {
+  "nav_overview": "Resumen",
+  "overview_description": "Actividad y consumo de los agentes",
+  "overview_load_failed": "No se pudo cargar el resumen.",
+  "overview_agents_in_range": "Agentes en el período",
+  "overview_top_spender": "Agente con mayor gasto",
+  "overview_token_count": "{tokens} tokens",
+  "overview_cost_share": "{share} del gasto",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countLabel} sesión en el archivo",
+        "countPlural=other": "{countLabel} sesiones en el archivo"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "No hay sesiones para previsualizar. Las sesiones automatizadas están ocultas; usa el botón de filtro para incluirlas.",
   "data_batch_saving_progress": [
     {

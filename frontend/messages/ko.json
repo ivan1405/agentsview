@@ -1,4 +1,20 @@
 {
+  "nav_overview": "개요",
+  "overview_description": "에이전트 활동 및 사용량",
+  "overview_load_failed": "개요를 불러오지 못했습니다.",
+  "overview_agents_in_range": "기간 내 에이전트",
+  "overview_top_spender": "비용이 가장 높은 에이전트",
+  "overview_token_count": "토큰 {tokens}개",
+  "overview_cost_share": "전체 비용의 {share}",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "아카이브에 세션 {countLabel}개"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "미리 볼 세션이 없습니다. 자동 세션은 숨겨져 있습니다. 포함하려면 필터 버튼을 사용하세요.",
   "data_batch_saving_progress": [
     {

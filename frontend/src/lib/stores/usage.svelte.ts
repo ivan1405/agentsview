@@ -207,13 +207,9 @@ class UsageStore {
     this.hasNewData = true;
   }
 
-  private baseParams(): UsageParams {
+  private sessionScopeParams(range: { from: string; to: string }): UsageParams {
     const sessionFilters = sessions.filters;
-    const range = this.selectedTimeRange ?? {
-      from: this.from,
-      to: this.to,
-    };
-    const p: UsageParams = {
+    return {
       from: range.from,
       to: range.to,
       timezone: this.timezone,
@@ -228,9 +224,25 @@ class UsageStore {
       active_since: sessionFilters.recentlyActive
         ? new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
         : undefined,
+      exclude_project:
+        sessionFilters.hideUnknownProject && sessionFilters.project !== "unknown"
+          ? "unknown"
+          : undefined,
     };
-    if (sessionFilters.hideUnknownProject && sessionFilters.project !== "unknown") {
-      p.exclude_project = joinCsvParts(this.excludedProjects, "unknown");
+  }
+
+  readOverviewSummary(range: { from: string; to: string }, signal: AbortSignal) {
+    // Overview shares session filters, not Usage's chart selections or exclusions.
+    return UsageService.getApiV1UsageSummary(
+      { ...this.sessionScopeParams(range), group_models: true },
+      { signal },
+    );
+  }
+
+  private baseParams(): UsageParams {
+    const p = this.sessionScopeParams(this.selectedTimeRange ?? { from: this.from, to: this.to });
+    if (p.exclude_project) {
+      p.exclude_project = joinCsvParts(this.excludedProjects, p.exclude_project);
     } else if (this.excludedProjects) {
       p.exclude_project = this.excludedProjects;
     }

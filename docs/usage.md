@@ -7,6 +7,18 @@ AgentsView serves a full-featured web application for browsing, searching, and
 analyzing your AI agent sessions. This page walks through every part of the
 interface.
 
+## Overview
+
+Open **Overview** in the top navigation to see total cost, token consumption,
+daily average spend, and cache hit rate. The spend chart shows daily totals
+for short ranges and groups days together for longer ranges.
+
+Overview starts with the last 30 days. Use the date picker and session filters
+to narrow the report. Agent cards show sessions, tokens, and share of spend for
+that selection. The separately labeled archive session count is not limited to
+the report’s dates or filters, though it follows the settings for including
+single-turn and automated sessions.
+
 ## Dashboard
 
 If your archive is empty, AgentsView shows **No sessions yet** and lists the

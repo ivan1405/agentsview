@@ -6,6 +6,7 @@ import {
 
 export type Route =
   | "sessions"
+  | "overview"
   | "usage"
   | "token-usage"
   | "activity"
@@ -21,6 +22,7 @@ export type Route =
 
 const VALID_ROUTES: ReadonlySet<string> = new Set<Route>([
   "sessions",
+  "overview",
   "usage",
   "token-usage",
   "activity",

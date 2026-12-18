@@ -345,6 +345,7 @@ describe("AppHeader export actions", () => {
     ).map((b) => b.textContent?.trim());
     for (const expected of [
       "Sessions",
+      "Overview",
       "Usage",
       "Activity",
       "Trends",

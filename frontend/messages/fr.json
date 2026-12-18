@@ -1,4 +1,21 @@
 {
+  "nav_overview": "Vue d’ensemble",
+  "overview_description": "Activité et consommation des agents",
+  "overview_load_failed": "Impossible de charger la vue d’ensemble.",
+  "overview_agents_in_range": "Agents sur la période",
+  "overview_top_spender": "Agent le plus coûteux",
+  "overview_token_count": "{tokens} jetons",
+  "overview_cost_share": "{share} des dépenses",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{countLabel} session dans l’archive",
+        "countPlural=other": "{countLabel} sessions dans l’archive"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "Aucune session à prévisualiser. Les sessions automatisées sont masquées ; utilisez le bouton de filtre pour les inclure.",
   "data_batch_saving_progress": [
     {

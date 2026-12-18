@@ -1,4 +1,20 @@
 {
+  "nav_overview": "總覽",
+  "overview_description": "代理活動與用量",
+  "overview_load_failed": "無法載入總覽。",
+  "overview_agents_in_range": "期間內的代理",
+  "overview_top_spender": "花費最多的代理",
+  "overview_token_count": "{tokens} 個權杖",
+  "overview_cost_share": "佔總花費的 {share}",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "封存中有 {countLabel} 個工作階段"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "沒有可預覽的工作階段。自動工作階段已隱藏；使用篩選按鈕可將其包含在內。",
   "data_batch_saving_progress": [
     {
