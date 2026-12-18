@@ -35,8 +35,9 @@
         <ul class="bars" role="list" style:--bucket-count={buckets.length}>
           {#each buckets as bucket (bucket.from)}
             {@const label = `${formatDayRange(bucket.from, bucket.to)}: ${formatMoney(moneyFromMicrodollars(bucket.microdollars))}`}
-            <li class="bar" style:height={`${Math.max(0, bucket.microdollars) / ceiling * 100}%`} title={label}>
-              <span class="sr-only">{label}</span>
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex (Static chart data must be readable on keyboard focus.) -->
+            <li class="bar" tabindex="0" style:height={`${Math.max(0, bucket.microdollars) / ceiling * 100}%`} title={label}>
+              <span class="bar-label">{label}</span>
             </li>
           {/each}
         </ul>
@@ -92,9 +93,13 @@
   }
 
   .bar {
-    position: relative;
     background: var(--accent-blue);
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+
+  .bar:focus-visible {
+    outline: 1px solid var(--accent-blue);
+    outline-offset: 2px;
   }
 
   .dates {
@@ -116,12 +121,30 @@
     white-space: normal;
   }
 
-  .sr-only {
+  .bar-label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  .bar:focus-visible .bar-label {
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: 100%;
+    height: auto;
+    clip-path: none;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 11px;
+    white-space: normal;
+    pointer-events: none;
   }
 </style>

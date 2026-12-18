@@ -101,3 +101,17 @@ test("rolls the date window after midnight without navigating away", async ({ pa
   expect(searchParams.get("from")).toBe("2026-06-11");
   expect(searchParams.get("to")).toBe("2026-07-10");
 });
+
+test("reveals the spend amount and date when a bar receives keyboard focus", async ({ page }) => {
+  await page.route(summaryRoute, fulfillOverviewSummary);
+  await page.goto(overviewUrl);
+
+  const chart = page.getByRole("figure", { name: "Cost over time" });
+  const bars = chart.getByRole("listitem");
+  const detail = bars.nth(1).getByText("Feb 2, 2026: $9.16", { exact: true });
+  await expect(detail).toHaveCSS("clip-path", "inset(50%)");
+  await bars.first().focus();
+  await page.keyboard.press("Tab");
+  await expect(bars.nth(1)).toBeFocused();
+  await expect(detail).toHaveCSS("clip-path", "none");
+});
