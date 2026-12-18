@@ -24,7 +24,7 @@ function daily(date: string, microdollars: number): DbDailyUsageEntry {
 }
 
 describe("Overview data", () => {
-  it("keeps in-range session counts separate from archive counts and includes unpriced activity", () => {
+  it("shows archive counts only for agents with recorded usage, including unpriced usage", () => {
     const rows = overviewAgents(
       {
         agentTotals: [
@@ -32,7 +32,7 @@ describe("Overview data", () => {
           { agent: "claude", cost: cost(12_000_000), ...tokenCounts },
         ],
         totals: { ...tokenCounts, totalCost: cost(16_000_000), cacheSavings: cost(0) },
-        sessionCounts: { total: 9, byAgent: { codex: 2, claude: 6, gemini: 1 }, byProject: {} },
+        sessionCounts: { total: 53, byAgent: { codex: 2, claude: 50, gemini: 1 }, byProject: {} },
       },
       [
         { name: "claude", session_count: 43 },
@@ -41,17 +41,16 @@ describe("Overview data", () => {
     );
 
     expect(
-      rows.map(({ name, sessions, archiveSessions, share, tokens }) => ({
+      rows.map(({ name, archiveSessions, share, tokens }) => ({
         name,
-        sessions,
         archiveSessions,
         share,
         tokens,
       })),
     ).toEqual([
-      { name: "claude", sessions: 6, archiveSessions: 43, share: 0.75, tokens: 100 },
-      { name: "codex", sessions: 2, archiveSessions: undefined, share: 0, tokens: 100 },
-      { name: "gemini", sessions: 1, archiveSessions: undefined, share: 0, tokens: 0 },
+      { name: "claude", archiveSessions: 43, share: 0.75, tokens: 100 },
+      { name: "codex", archiveSessions: undefined, share: 0, tokens: 100 },
+      { name: "gemini", archiveSessions: undefined, share: 0, tokens: 0 },
     ]);
   });
 

@@ -2,6 +2,7 @@
   "nav_overview": "總覽",
   "overview_description": "代理活動與用量",
   "overview_load_failed": "無法載入總覽。",
+  "overview_no_recorded_usage": "沒有用量記錄",
   "overview_agents_in_range": "期間內的代理",
   "overview_top_spender": "花費最多的代理",
   "overview_token_count": "{tokens} 個權杖",

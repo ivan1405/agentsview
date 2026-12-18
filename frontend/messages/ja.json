@@ -2,6 +2,7 @@
   "nav_overview": "概要",
   "overview_description": "エージェントのアクティビティと使用量",
   "overview_load_failed": "概要を読み込めませんでした。",
+  "overview_no_recorded_usage": "使用量の記録がありません",
   "overview_agents_in_range": "期間内のエージェント",
   "overview_top_spender": "支出が最多のエージェント",
   "overview_token_count": "{tokens} トークン",

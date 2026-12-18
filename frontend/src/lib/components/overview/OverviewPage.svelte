@@ -91,7 +91,7 @@
       <Button onclick={() => refresh++}>{m.shared_retry()}</Button>
     </div>
   {:else if !summary || (!agents.length && !summary.daily.length)}
-    <EmptyState align="top" title={m.usage_no_sessions_range()} />
+    <EmptyState align="top" title={m.overview_no_recorded_usage()} />
   {:else}
     <div class="consumption">
       <div class="panel">
@@ -132,13 +132,7 @@
     </div>
 
     <section aria-labelledby="overview-agents">
-      <div class="agents-heading">
-        <h2 id="overview-agents">{m.analytics_agents()}</h2>
-        <span class="muted">{m.sidebar_session_count({
-          count: summary.sessionCounts.total,
-          countLabel: formatCount(summary.sessionCounts.total),
-        })}</span>
-      </div>
+      <h2 class="agents-heading" id="overview-agents">{m.analytics_agents()}</h2>
       {#if agents.length}
         <div class="agent-grid">
           {#each agents as agent (agent.name)}
@@ -146,7 +140,7 @@
           {/each}
         </div>
       {:else}
-        <EmptyState align="top" title={m.usage_no_sessions_range()} />
+        <EmptyState align="top" title={m.overview_no_recorded_usage()} />
       {/if}
     </section>
   {/if}
@@ -161,8 +155,7 @@
   }
 
   .overview-actions,
-  .overview-state,
-  .agents-heading {
+  .overview-state {
     display: flex;
     align-items: center;
     gap: var(--overview-gap);
@@ -246,7 +239,6 @@
   }
 
   .agents-heading {
-    justify-content: space-between;
     margin-bottom: var(--space-4);
   }
 

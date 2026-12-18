@@ -58,7 +58,6 @@ export function overviewAgents(
         name,
         cost,
         tokens: row ? totalTokens(row) : 0,
-        sessions: summary.sessionCounts.byAgent[name] ?? 0,
         archiveSessions: archiveCounts.get(name),
         share:
           summary.totals.totalCost.microdollars > 0
@@ -66,10 +65,7 @@ export function overviewAgents(
             : 0,
       };
     })
-    .sort(
-      (a, b) =>
-        compareMoney(b.cost, a.cost) || b.sessions - a.sessions || a.name.localeCompare(b.name),
-    );
+    .sort((a, b) => compareMoney(b.cost, a.cost) || a.name.localeCompare(b.name));
 }
 
 export type OverviewAgent = ReturnType<typeof overviewAgents>[number];

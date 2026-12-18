@@ -34,14 +34,14 @@ test("opens Overview from the navigation and scopes consumption with session fil
   await expect(page.getByRole("figure", { name: "Cost over time" })).toBeVisible();
 
   const cards = page.getByRole("region", { name: "Agents", exact: true });
-  await expect(cards.getByText("148 sessions", { exact: true })).toBeVisible();
+  await expect(cards.getByText(/^\d+ sessions$/)).toHaveCount(0);
   await expect(cards.getByText("381 sessions in archive", { exact: true })).toBeVisible();
   await expect(cards.getByText("43% of spend", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Filters", exact: true }).click();
   await page.getByRole("button", { name: /^Codex/ }).click();
-  await expect(cards.getByText("106 sessions", { exact: true })).toHaveCount(2);
+  await expect(cards.getByText("269 sessions in archive", { exact: true })).toBeVisible();
   await expect(cards.getByText("100% of spend", { exact: true })).toBeVisible();
-  await expect(cards.getByText("148 sessions", { exact: true })).toHaveCount(0);
+  await expect(cards.getByText("381 sessions in archive", { exact: true })).toHaveCount(0);
 });
 
 test("retries a failed Overview request and reports an empty period", async ({ page }) => {
@@ -57,5 +57,5 @@ test("retries a failed Overview request and reports an empty period", async ({ p
   await page.goto(overviewUrl);
   await expect(page.getByRole("alert")).toHaveText("Could not load the overview.");
   await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(page.getByText("No sessions in range", { exact: true })).toBeVisible();
+  await expect(page.getByText("No recorded usage", { exact: true })).toBeVisible();
 });

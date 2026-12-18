@@ -2,6 +2,7 @@
   "nav_overview": "Vue d’ensemble",
   "overview_description": "Activité et consommation des agents",
   "overview_load_failed": "Impossible de charger la vue d’ensemble.",
+  "overview_no_recorded_usage": "Aucune consommation enregistrée",
   "overview_agents_in_range": "Agents sur la période",
   "overview_top_spender": "Agent le plus coûteux",
   "overview_token_count": "{tokens} jetons",

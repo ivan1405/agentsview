@@ -2,6 +2,7 @@
   "nav_overview": "Overview",
   "overview_description": "Agent activity and consumption",
   "overview_load_failed": "Could not load the overview.",
+  "overview_no_recorded_usage": "No recorded usage",
   "overview_agents_in_range": "Agents in range",
   "overview_top_spender": "Top spender",
   "overview_token_count": "{tokens} tokens",

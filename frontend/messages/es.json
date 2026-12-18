@@ -2,6 +2,7 @@
   "nav_overview": "Resumen",
   "overview_description": "Actividad y consumo de los agentes",
   "overview_load_failed": "No se pudo cargar el resumen.",
+  "overview_no_recorded_usage": "No hay consumo registrado",
   "overview_agents_in_range": "Agentes en el período",
   "overview_top_spender": "Agente con mayor gasto",
   "overview_token_count": "{tokens} tokens",

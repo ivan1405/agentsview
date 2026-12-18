@@ -2,6 +2,7 @@
   "nav_overview": "İcmal",
   "overview_description": "Agent fəaliyyəti və istifadə",
   "overview_load_failed": "İcmalı yükləmək mümkün olmadı.",
+  "overview_no_recorded_usage": "Qeydə alınmış istifadə yoxdur",
   "overview_agents_in_range": "Dövr üzrə agentlər",
   "overview_top_spender": "Ən çox xərc yaradan agent",
   "overview_token_count": "{tokens} token",

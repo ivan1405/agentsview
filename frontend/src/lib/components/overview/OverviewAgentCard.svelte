@@ -17,7 +17,9 @@
 <Card>
   <div class="agent-top">
     <AgentPill agent={agent.name} showColor />
-    <span>{m.sidebar_session_count({ count: agent.sessions, countLabel: formatCount(agent.sessions) })}</span>
+    {#if agent.archiveSessions !== undefined}
+      <span>{m.overview_archive_sessions({ count: agent.archiveSessions, countLabel: formatCount(agent.archiveSessions) })}</span>
+    {/if}
   </div>
   <div class="agent-metrics">
     <strong>{formatMoney(agent.cost)}</strong>
@@ -29,9 +31,6 @@
     </div>
     <span>{m.overview_cost_share({ share })}</span>
   </div>
-  {#if agent.archiveSessions !== undefined}
-    <p class="archive-count">{m.overview_archive_sessions({ count: agent.archiveSessions, countLabel: formatCount(agent.archiveSessions) })}</p>
-  {/if}
 </Card>
 
 <style>
@@ -60,8 +59,7 @@
     letter-spacing: -0.025em;
   }
 
-  span,
-  .archive-count {
+  span {
     color: var(--text-muted);
     font-size: 11px;
   }
@@ -90,7 +88,4 @@
     border-radius: inherit;
   }
 
-  .archive-count {
-    margin-top: var(--space-3);
-  }
 </style>
