@@ -1,4 +1,21 @@
 {
+  "nav_overview": "概览",
+  "overview_description": "代理活动与消耗",
+  "overview_load_failed": "无法加载概览。",
+  "overview_no_recorded_usage": "没有用量记录",
+  "overview_agents_in_range": "时段内的代理",
+  "overview_top_spender": "花费最多的代理",
+  "overview_token_count": "{tokens} 个词元",
+  "overview_cost_share": "占总花费的 {share}",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "存档中有 {countLabel} 个会话"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "没有可预览的会话。自动会话已隐藏；使用筛选按钮可将其包含在内。",
   "data_batch_saving_progress": [
     {

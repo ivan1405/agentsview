@@ -1,4 +1,21 @@
 {
+  "nav_overview": "İcmal",
+  "overview_description": "Agent fəaliyyəti və istifadə",
+  "overview_load_failed": "İcmalı yükləmək mümkün olmadı.",
+  "overview_no_recorded_usage": "Qeydə alınmış istifadə yoxdur",
+  "overview_agents_in_range": "Dövr üzrə agentlər",
+  "overview_top_spender": "Ən çox xərc yaradan agent",
+  "overview_token_count": "{tokens} token",
+  "overview_cost_share": "Xərcin {share} hissəsi",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "Arxivdə {countLabel} sessiya"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "Önbaxış üçün sessiya yoxdur. Avtomatlaşdırılmış sessiyalar gizlədilib; onları daxil etmək üçün süzgəc düyməsindən istifadə edin.",
   "data_batch_saving_progress": [
     {

@@ -56,6 +56,7 @@ describe("parsePath", () => {
 
   it("parses page routes", () => {
     for (const route of [
+      "overview",
       "usage",
       "trends",
       "recall",

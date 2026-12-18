@@ -1,4 +1,21 @@
 {
+  "nav_overview": "概要",
+  "overview_description": "エージェントのアクティビティと使用量",
+  "overview_load_failed": "概要を読み込めませんでした。",
+  "overview_no_recorded_usage": "使用量の記録がありません",
+  "overview_agents_in_range": "期間内のエージェント",
+  "overview_top_spender": "支出が最多のエージェント",
+  "overview_token_count": "{tokens} トークン",
+  "overview_cost_share": "支出の {share}",
+  "overview_archive_sessions": [
+    {
+      "declarations": ["input count", "input countLabel", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "アーカイブに {countLabel} セッション"
+      }
+    }
+  ],
   "data_reclassify_session_preview_filtered_empty": "プレビューするセッションがありません。自動セッションは非表示です。含めるにはフィルターボタンを使用してください。",
   "data_batch_saving_progress": [
     {

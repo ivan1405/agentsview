@@ -3,7 +3,8 @@
   import { usage } from "../../stores/usage.svelte.js";
   import { router } from "../../stores/router.svelte.js";
   import { formatCount } from "../../utils/format.js";
-  import { formatAgentName, truncate } from "../../utils/format.js";
+  import { truncate } from "../../utils/format.js";
+  import AgentPill from "../shared/AgentPill.svelte";
   import { m } from "../../i18n/index.js";
   import { formatMoney } from "../../money.js";
   import {
@@ -70,9 +71,7 @@
           <span class="rank">{i + 1}</span>
           <div class="session-info">
             <span class="session-label">
-              <span class="agent-pill">
-                {formatAgentName(row.agent)}
-              </span>
+              <AgentPill agent={row.agent} />
               {truncate(row.displayName || row.sessionId.slice(0, 12), 100)}
             </span>
             <span class="session-project">
@@ -162,16 +161,6 @@
     display: flex;
     align-items: center;
     gap: 4px;
-  }
-
-  .agent-pill {
-    flex-shrink: 0;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 1px 5px;
-    border-radius: 8px;
-    background: var(--bg-inset);
-    color: var(--text-muted);
   }
 
   .session-project {

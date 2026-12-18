@@ -70,6 +70,7 @@
   import AnalyticsPage from "./lib/components/analytics/AnalyticsPage.svelte";
   import EmptyArchivePanel from "./lib/components/content/EmptyArchivePanel.svelte";
   import UsagePage from "./lib/components/usage/UsagePage.svelte";
+  import OverviewPage from "./lib/components/overview/OverviewPage.svelte";
   import ActivityPage from "./lib/components/activity/ActivityPage.svelte";
   import TrendsPage from "./lib/components/trends/TrendsPage.svelte";
   import RecallPage from "./lib/components/recall/RecallPage.svelte";
@@ -894,7 +895,11 @@
 
 <FlashBanner toneLabels={{ danger: m.settings_save_error_label() }} />
 
-{#if router.route === "usage" || router.route === "token-usage"}
+{#if router.route === "overview"}
+  <div class="page-scroll">
+    <OverviewPage />
+  </div>
+{:else if router.route === "usage" || router.route === "token-usage"}
   <div class="page-scroll">
     <UsagePage />
   </div>

@@ -58,6 +58,7 @@ class SyncStore {
   lastSyncError: string | null = $state(null);
   progress: SyncProgress | null = $state(null);
   lastSync: string | null = $state(null);
+  completionVersion = $state(0);
   lastSyncStats: SyncStats | null = $state(null);
   stats: Stats | null = $state(null);
   serverVersion: VersionInfo | null = $state(null);
@@ -105,6 +106,7 @@ class SyncStore {
   }
 
   private notifySyncComplete() {
+    this.completionVersion++;
     for (const fn of this.syncCompleteListeners) {
       fn();
     }
