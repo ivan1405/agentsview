@@ -31,7 +31,6 @@
       .sort()[0] ?? null,
   );
   const selection = $derived(overviewSelection(router.params));
-  const range = $derived(resolveRange(selection, selection.mode === "relative" && selection.days === 0 ? earliest : null));
   const agents = $derived(summary ? overviewAgents(summary, sessions.agents) : []);
   const topSpender = $derived(agents.find((agent) => agent.cost.microdollars > 0));
   const percent = (value: number) =>
@@ -41,6 +40,7 @@
     if (sessions.machineFilterPending) return;
     void refresh;
     void sync.completionVersion;
+    const range = resolveRange(selection, selection.mode === "relative" && selection.days === 0 ? earliest : null);
     const controller = new AbortController();
     loading = true;
     failed = false;

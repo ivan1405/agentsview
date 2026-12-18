@@ -84,3 +84,20 @@ test("refreshes mirrored usage even when the sync timestamp does not change", as
   await expect(cards.getByText("Codex", { exact: true })).toBeVisible();
   await expect(cards.getByText("Claude", { exact: true })).toHaveCount(0);
 });
+
+test("rolls the date window after midnight without navigating away", async ({ page }) => {
+  await mockReadOnlyRefresh(page);
+  await page.route(summaryRoute, fulfillOverviewSummary);
+  await page.clock.setFixedTime(new Date("2026-07-09T23:59:00"));
+  const initialRequest = page.waitForRequest(summaryRoute);
+  await page.goto("/overview?window_days=30");
+  expect(new URL((await initialRequest).url()).searchParams.get("to")).toBe("2026-07-09");
+  await expect(page.getByRole("figure", { name: "Cost over time" })).toBeVisible();
+
+  await page.clock.setFixedTime(new Date("2026-07-10T00:01:00"));
+  const refreshedRequest = page.waitForRequest(summaryRoute);
+  await page.getByRole("button", { name: "Refresh data", exact: true }).click();
+  const { searchParams } = new URL((await refreshedRequest).url());
+  expect(searchParams.get("from")).toBe("2026-06-11");
+  expect(searchParams.get("to")).toBe("2026-07-10");
+});
